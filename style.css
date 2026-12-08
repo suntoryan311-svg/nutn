@@ -1,33 +1,80 @@
 body {
-	padding: 2rem;
-	font-family: -apple-system, BlinkMacSystemFont, "Arial", sans-serif;
-	color: #22c55e;
+  min-width: 320px;
+  padding: 1.5rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", "Segoe UI", Arial, sans-serif;
+  color: #f1f5f9;
+  line-height: 1.6;
 }
 
-body * {
-	color: #22c55e;
+button,
+a,
+select,
+input {
+  min-height: 44px;
 }
 
-h1 {
-	font-size: 16px;
-	margin-top: 0;
+#micBtn,
+.analyze-btn,
+.voice-controls button {
+  color: #ffffff !important;
+  white-space: normal;
 }
 
-p {
-	color: rgb(107, 114, 128);
-	font-size: 15px;
-	margin-bottom: 10px;
-	margin-top: 5px;
+#micBtn {
+  min-width: 9.5rem;
+  text-align: center;
 }
 
-.card {
-	max-width: 620px;
-	margin: 0 auto;
-	padding: 16px;
-	border: 1px solid lightgray;
-	border-radius: 16px;
+.voice-controls {
+  align-items: stretch;
+  flex-wrap: wrap;
 }
 
-.card p:last-child {
-	margin-bottom: 0;
+.photo-slot {
+  min-height: 7.5rem;
+  height: auto;
+  overflow: visible;
+  padding: 0.75rem;
+}
+
+.upload-prompt {
+  font-size: 1rem;
+  line-height: 1.45;
+  white-space: normal;
+  text-align: center;
+  overflow-wrap: normal;
+  color: #cbd5e1;
+}
+
+option {
+  font-size: 1rem;
+  color: #f1f5f9;
+  background: #0f172a;
+}
+
+.card,
+.card-setup,
+.card-voice,
+.card-result {
+  min-width: 0;
+}
+
+@media (max-width: 767px) {
+  body {
+    padding: 0.75rem;
+  }
+
+  .card-setup,
+  .card-voice,
+  .card-result {
+    padding: 1.25rem;
+  }
+
+  .grid.grid-cols-3 {
+    grid-template-columns: 1fr;
+  }
+
+  #micBtn {
+    flex-basis: 100%;
+  }
 }
