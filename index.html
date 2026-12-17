@@ -61,7 +61,7 @@
         <span class="step-num">1</span>
         <div class="step-text">
           <span class="step-label">Step 1</span>
-          <span class="step-title">上傳鞋底照片</span>
+          <span class="step-title">上傳足部與鞋底照片</span>
         </div>
       </div>
       <div class="step-item">
@@ -105,50 +105,30 @@
               <span class="slot-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1"/><polyline points="21 15 16 10 5 21"/></svg>
               </span>
-              <span class="upload-prompt">上傳正面</span>
+              <span class="upload-prompt">上傳足部正面</span>
               <input type="file" id="frontInput" accept="image/*" class="sr-only">
-              <img id="frontPreview" class="photo-preview hidden" alt="正面照片預覽">
+              <img id="frontPreview" class="photo-preview hidden" alt="實體足部正面照片預覽">
             </label>
 
             <label class="photo-slot">
               <span class="slot-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1"/><polyline points="21 15 16 10 5 21"/></svg>
               </span>
-              <span class="upload-prompt">上傳側面</span>
+              <span class="upload-prompt">上傳足部側面</span>
               <input type="file" id="sideInput" accept="image/*" class="sr-only">
-              <img id="sidePreview" class="photo-preview hidden" alt="側面照片預覽">
+              <img id="sidePreview" class="photo-preview hidden" alt="實體足部側面照片預覽">
             </label>
 
             <label class="photo-slot is-primary">
               <span class="slot-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
               </span>
-              <span class="upload-prompt">上傳底面（主圖）</span>
+              <span class="upload-prompt">上傳鞋底底面（主圖）</span>
               <input type="file" id="imageInput" accept="image/*" class="sr-only">
-              <img id="bottomPreview" class="photo-preview hidden" alt="鞋底照片預覽">
+              <img id="bottomPreview" class="photo-preview hidden" alt="鞋底底面照片預覽">
             </label>
           </div>
-          <p class="field-hint">建議先上傳<strong>鞋底（主圖）</strong>以進行熱點分析；正面／側面可作為步態推估的輔助參考。</p>
-        </div>
-
-        <div class="option-row">
-          <input type="checkbox" id="autoDetect" checked>
-          <label for="autoDetect">
-            <span class="option-title">自動偵測磨損熱點</span>
-            <span class="option-desc">依鞋底紋理自動辨識磨損區域並推估步態類型。</span>
-          </label>
-        </div>
-
-        <div class="select-wrap">
-          <label class="field-label" for="gaitSelect">主要磨損位置 / 步態類型</label>
-          <select id="gaitSelect">
-            <option value="neutral">正常/中性步態（後跟外側＋前掌大拇趾微磨）</option>
-            <option value="medial">內側磨損（疑似扁平足 / 內八步態）</option>
-            <option value="lateral">外側磨損（疑似高足弓 / 外八步態）</option>
-            <option value="forefoot">前掌過度磨損（頻繁跑跳 / 阿基里斯腱緊繃）</option>
-            <option value="asymmetric">左右不對稱磨損（重心傾斜 / 骨盆歪斜）</option>
-          </select>
-          <p id="inferHint" class="field-hint">系統將自動判斷，亦可手動調整。</p>
+          <p class="field-hint">建議先上傳<strong>鞋底底面（主圖）</strong>以進行磨損熱點分析；<strong>足部正面／側面</strong>請拍攝實體足部照片，用於輔助推估足弓高低與足部對稱性。<br><strong>提醒：</strong>本工具僅供參考，非醫療診斷。</p>
         </div>
       </section>
 
@@ -203,8 +183,8 @@
         </button>
       </section>
 
-      <!-- Panel 3: Results -->
-      <section class="panel card-result" aria-labelledby="panel-result-title">
+      <!-- Panel 3: Results（分析完成前隱藏） -->
+      <section id="resultPanel" class="panel card-result hidden" aria-labelledby="panel-result-title">
         <div class="panel-header">
           <span class="panel-icon amber" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -222,28 +202,28 @@
 
         <div id="photoGallery" class="hidden" aria-label="已上傳照片預覽">
           <figure class="gallery-item">
-            <img id="galleryFront" alt="正面照片">
-            <figcaption>正面</figcaption>
+            <img id="galleryFront" alt="實體足部正面照片">
+            <figcaption>足部正面</figcaption>
           </figure>
           <figure class="gallery-item">
-            <img id="gallerySide" alt="側面照片">
-            <figcaption>側面</figcaption>
+            <img id="gallerySide" alt="實體足部側面照片">
+            <figcaption>足部側面</figcaption>
           </figure>
           <figure class="gallery-item is-main">
-            <img id="galleryBottom" alt="底面照片（分析主圖）">
-            <figcaption>底面（分析主圖）</figcaption>
+            <img id="galleryBottom" alt="鞋底底面照片（分析主圖）">
+            <figcaption>鞋底底面（分析主圖）</figcaption>
           </figure>
         </div>
 
         <div id="angleBox" class="hidden">
           <h4>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            多角度影像推估
+            足部多角度影像推估
           </h4>
-          <p id="angleFront">正面：—</p>
-          <p id="angleSide">側面：—</p>
+          <p id="angleFront">足部正面：—</p>
+          <p id="angleSide">足部側面：—</p>
           <p id="angleConclusion">綜合：—</p>
-          <p class="angle-disclaimer">※ 以上為影像輪廓特徵推估，準確度有限，僅供參考，不作為醫療診斷依據。</p>
+          <p class="angle-disclaimer">※ 以上為實體足部照片的輪廓特徵推估，準確度有限，僅供參考，非醫療診斷。</p>
         </div>
 
         <div class="result-block">
@@ -252,7 +232,7 @@
           <div class="canvas-wrap">
             <p id="placeholderText" class="placeholder">
               <span class="placeholder-icon" aria-hidden="true">👟</span>
-              請先上傳鞋底照片，<br>再點擊「開始步態與熱點分析」
+              請先上傳鞋底底面照片，<br>再點擊「開始步態與熱點分析」
             </p>
             <canvas id="resultCanvas" class="hidden"></canvas>
           </div>
@@ -285,16 +265,15 @@
 
   <script>
     let uploadedImg = null;
-    const photoData = { front: null, side: null, bottom: null }; // 三視角照片 dataURL
-    let angleFindings = { front: null, side: null };            // 正面／側面影像推估結果
+    const photoData = { front: null, side: null, bottom: null }; // 三視角照片 dataURL（正面/側面為實體足部，底面為鞋底）
+    let angleFindings = { front: null, side: null };            // 足部正面／側面影像推估結果
     let autoPoints = [];       // 自動偵測到的熱點 [{x, y, size}]，座標為 0~1
     let inferredType = 'neutral';
-    let userChangedType = false;
+    let analysisDone = false;  // 是否已點擊第二步分析並完成（控制第三步結果顯示）
     let recognition = null;
     let listening = false;
 
-    const gaitSelect = document.getElementById('gaitSelect');
-    const autoDetect = document.getElementById('autoDetect');
+    const resultPanel = document.getElementById('resultPanel');
     const detectionStatus = document.getElementById('detectionStatus');
     const voiceStatus = document.getElementById('voiceStatus');
     const voiceTranscript = document.getElementById('voiceTranscript');
@@ -345,19 +324,16 @@
           updatePhotoGallery();
 
           if (!isPrimary) {
-            computeMultiAngleAnalysis();
+            // 多角度資料仍先計算並快取，但不顯示第三步結果（等分析完成）
+            computeMultiAngleAnalysis(false);
             return;
           }
           uploadedImg = new Image();
           uploadedImg.onload = function() {
-            userChangedType = false;
-            drawBaseImage();
-            if (autoDetect.checked) runAutoDetection();
-            else {
-              autoPoints = [];
-              detectionStatus.textContent = '已上傳底面照片，已切換為手動選擇熱點位置。';
-              computeMultiAngleAnalysis();
-            }
+            autoPoints = [];
+            inferredType = 'neutral';
+            detectionStatus.textContent = '已上傳底面照片，請點擊「開始步態與熱點分析」。';
+            // 不在此處繪製或顯示結果，避免第三步提前出現
           };
           uploadedImg.src = src;
         };
@@ -393,22 +369,6 @@
     setupPhotoInput('frontInput', 'frontPreview', 'front', false);
     setupPhotoInput('sideInput', 'sidePreview', 'side', false);
 
-    autoDetect.addEventListener('change', function() {
-      if (!uploadedImg) return;
-      if (autoDetect.checked) runAutoDetection();
-      else {
-        autoPoints = [];
-        detectionStatus.textContent = '已切換為手動選擇熱點位置（依右側下拉選單）。';
-      }
-    });
-
-    gaitSelect.addEventListener('change', function() {
-      userChangedType = true;
-      if (autoDetect.checked && autoPoints.length) {
-        detectionStatus.textContent = '已使用自選步態類型，但熱點位置仍來自自動偵測。';
-      }
-    });
-
     function drawBaseImage() {
       const canvas = document.getElementById('resultCanvas');
       const ctx = canvas.getContext('2d');
@@ -434,18 +394,14 @@
       ctx.fill();
     }
 
-    /* ---------- 自動熱點偵測（本機影像紋理分析） ----------
-       概念：鞋底未磨損處有明顯紋路（梯度/變異量大），磨損處表面被磨平，
-       紋理較低且通常較暗。以區塊統計找出低紋理又非背景的區域並聚類。 */
-    function runAutoDetection() {
-      detectionStatus.textContent = '正在分析照片紋理…';
-      // 讓瀏覽器先更新文字再進行計算
-      requestAnimationFrame(() => setTimeout(computeHotspots, 30));
-    }
-
+    /* ---------- 自動熱點偵測（鞋底多數紋路基準 / 四分區評估） ----------
+       不再假設磨損偏深或偏淺。先取鞋底本體最大連通區，統計大多數區塊的
+       邊緣密度/梯度/結構變異中位數作為「原始未磨損鞋底」基準；
+       偏離基準、紋理被磨平的區域才列為磨損候選。
+       以鞋底本體座標分前掌左/右、後跟左/右四象限，中足 35%~65% 不參與競爭。 */
     function computeHotspots() {
       if (!uploadedImg) return;
-      const MAX = 360;
+      const MAX = 420;
       const scale = Math.min(1, MAX / Math.max(uploadedImg.width, uploadedImg.height));
       const w = Math.max(1, Math.round(uploadedImg.width * scale));
       const h = Math.max(1, Math.round(uploadedImg.height * scale));
@@ -455,14 +411,22 @@
       cx.drawImage(uploadedImg, 0, 0, w, h);
       const data = cx.getImageData(0, 0, w, h).data;
 
+      // ---- 1. 灰階 + 異常色（綠斑）/皮膚（手部）標記 ----
       const gray = new Float32Array(w * h);
+      const badColor = new Uint8Array(w * h);
       for (let i = 0, p = 0; i < data.length; i += 4, p++) {
-        gray[p] = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+        const r = data[i], g = data[i + 1], b = data[i + 2];
+        gray[p] = 0.299 * r + 0.587 * g + 0.114 * b;
+        const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+        const isGreen = (g > r + 18 && g > b + 18 && g > 60);
+        // 皮膚/手部常見色：偏紅橘、亮度中等、飽和度適中
+        const isSkin = (r > 95 && g > 40 && b > 20 && r > g * 1.1 && r > b * 1.15 && (mx - mn) > 15);
+        badColor[p] = (isGreen || isSkin) ? 1 : 0;
       }
 
-      // 以邊緣像素估計背景顏色；只有當邊緣夠均勻時才當作背景排除
+      // ---- 2. 背景估計（邊緣取樣），非均勻背景不強制排除 ----
       let bgR = 0, bgG = 0, bgB = 0, bgL = 0, bgL2 = 0, bgN = 0;
-      const step = Math.max(1, Math.floor(Math.min(w, h) / 40));
+      const step = Math.max(1, Math.floor(Math.min(w, h) / 50));
       function sampleBg(x, y) {
         const i = (y * w + x) * 4;
         const lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
@@ -475,122 +439,269 @@
       const bgStd = Math.sqrt(Math.max(0, bgL2 / bgN - (bgL / bgN) ** 2));
       const hasUniformBg = bgStd < 18;
 
-      const bs = Math.max(6, Math.round(Math.min(w, h) / 18));
+      // ---- 3. 鞋底本體遮罩 + 最大連通區（排除分離的背景/衣物/手） ----
+      let mask = new Uint8Array(w * h);
+      for (let p = 0; p < w * h; p++) {
+        const i = p * 4;
+        if (gray[p] < 20 || gray[p] > 246 || badColor[p]) continue;
+        if (hasUniformBg) {
+          const dist = (Math.abs(data[i] - bgR) + Math.abs(data[i + 1] - bgG) + Math.abs(data[i + 2] - bgB)) / 3;
+          if (dist < 20) continue;
+        }
+        mask[p] = 1;
+      }
+      // BFS 保留最大連通塊，避免手邊桌布/零散背景被當成磨損
+      const seen = new Uint8Array(w * h);
+      let best = null;
+      const stack = [];
+      for (let p = 0; p < w * h; p++) {
+        if (!mask[p] || seen[p]) continue;
+        stack.length = 0; stack.push(p); seen[p] = 1;
+        const comp = [];
+        while (stack.length) {
+          const q = stack.pop(); comp.push(q);
+          const x = q % w, y = (q / w) | 0;
+          if (x > 0 && mask[q - 1] && !seen[q - 1]) { seen[q - 1] = 1; stack.push(q - 1); }
+          if (x < w - 1 && mask[q + 1] && !seen[q + 1]) { seen[q + 1] = 1; stack.push(q + 1); }
+          if (y > 0 && mask[q - w] && !seen[q - w]) { seen[q - w] = 1; stack.push(q - w); }
+          if (y < h - 1 && mask[q + w] && !seen[q + w]) { seen[q + w] = 1; stack.push(q + w); }
+        }
+        if (!best || comp.length > best.length) best = comp;
+      }
+      mask = new Uint8Array(w * h);
+      let minX = w, minY = h, maxX = 0, maxY = 0, valid = 0;
+      if (best) {
+        best.forEach(p => {
+          mask[p] = 1; valid++;
+          const x = p % w, y = (p / w) | 0;
+          minX = Math.min(minX, x); maxX = Math.max(maxX, x);
+          minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+        });
+      }
+      if (valid < w * h * 0.05) {
+        autoPoints = [];
+        console.log('[FootHealth] 鞋底遮罩過小，無法分析', { valid, total: w * h });
+        detectionStatus.textContent = '無法從照片中辨識鞋底區域，請確認照片內容。';
+        return;
+      }
+      const soleW = Math.max(1, maxX - minX), soleH = Math.max(1, maxY - minY);
+      console.log('[FootHealth] 鞋底本體範圍', {
+        image: w + 'x' + h,
+        bbox: { minX, minY, maxX, maxY },
+        soleSize: soleW + 'x' + soleH
+      });
+
+      // ---- 4. 區塊特徵：只記錄紋路/結構，不使用深淺色判斷 ----
+      const bs = Math.max(6, Math.round(Math.min(w, h) / 20));
       const cols = Math.ceil(w / bs), rows = Math.ceil(h / bs);
       const blocks = [];
-      let texMin = Infinity, texMax = -Infinity;
-
       for (let by = 0; by < rows; by++) {
         for (let bx = 0; bx < cols; bx++) {
           const x0 = bx * bs, y0 = by * bs;
           const x1 = Math.min(w, x0 + bs), y1 = Math.min(h, y0 + bs);
-          let sum = 0, sum2 = 0, n = 0, gradSum = 0, colorDist = 0;
+          let sum = 0, sum2 = 0, n = 0, gradSum = 0, strongEdge = 0, lightCount = 0;
           for (let y = y0; y < y1; y++) {
             for (let x = x0; x < x1; x++) {
               const p = y * w + x;
+              if (!mask[p]) continue;
               const v = gray[p];
               sum += v; sum2 += v * v; n++;
               const gx = gray[y * w + Math.min(w - 1, x + 1)] - gray[y * w + Math.max(0, x - 1)];
               const gy = gray[Math.min(h - 1, y + 1) * w + x] - gray[Math.max(0, y - 1) * w + x];
-              gradSum += Math.abs(gx) + Math.abs(gy);
-              const i = p * 4;
-              colorDist += (Math.abs(data[i] - bgR) + Math.abs(data[i + 1] - bgG) + Math.abs(data[i + 2] - bgB)) / 3;
+              const g = Math.abs(gx) + Math.abs(gy);
+              gradSum += g;
+              if (g > 45) strongEdge++;
+              if (v > 205) lightCount++;
             }
           }
+          if (n < bs * bs * 0.35) continue;
           const mean = sum / n;
           const std = Math.sqrt(Math.max(0, sum2 / n - mean * mean));
           const avgGrad = gradSum / n;
-          const avgColorDist = colorDist / n;
-          if ((hasUniformBg && avgColorDist < 18) || mean < 20 || mean > 245) continue; // 背景或極端曝光
-
-          const texture = std * 0.6 + avgGrad * 0.4;
-          texMin = Math.min(texMin, texture);
-          texMax = Math.max(texMax, texture);
+          const localX = ((x0 + x1) / 2 - minX) / soleW;
+          const localY = ((y0 + y1) / 2 - minY) / soleH;
           blocks.push({
             bx, by,
             cx: (x0 + x1) / 2 / w,
             cy: (y0 + y1) / 2 / h,
-            mean, texture
+            localX, localY,
+            mean, std, avgGrad,
+            edgeDensity: strongEdge / n,
+            lightRatio: lightCount / n,
+            coverage: n / (bs * bs)
           });
         }
       }
-
       if (!blocks.length) {
         autoPoints = [];
-        detectionStatus.textContent = '無法從照片中辨識鞋底區域，請改用手動選擇。';
+        detectionStatus.textContent = '無法從照片中辨識鞋底紋理，請換張光線均勻的照片。';
         return;
       }
 
-      const range = texMax - texMin || 1;
-      blocks.forEach(b => {
-        const texN = (b.texture - texMin) / range;
-        const edge = Math.min(b.cx, 1 - b.cx, b.cy, 1 - b.cy);
-        const edgeFactor = Math.min(1, edge / 0.1);
-        b.score = ((1 - texN) * 0.75 + (1 - b.mean / 255) * 0.25) * edgeFactor;
+      // ---- 5. 四分區（以鞋底本體座標，而非整張照片座標） ----
+      // 前掌：localY < 0.35；後跟：localY > 0.65；中足 0.35~0.65 不參與主要競爭
+      const zoneOf = b => {
+        if (b.localY < 0.35) return b.localX < 0.5 ? 'foreLeft' : 'foreRight';
+        if (b.localY > 0.65) return b.localX < 0.5 ? 'heelLeft' : 'heelRight';
+        return 'mid';
+      };
+      const zoneBlocks = { foreLeft: [], foreRight: [], heelLeft: [], heelRight: [], mid: [] };
+      blocks.forEach(b => { b.zone = zoneOf(b); zoneBlocks[b.zone].push(b); });
+      const zoneStats = {};
+      Object.keys(zoneBlocks).forEach(k => {
+        const arr = zoneBlocks[k];
+        zoneStats[k] = {
+          count: arr.length,
+          edgeAvg: arr.length ? arr.reduce((s, b) => s + b.edgeDensity, 0) / arr.length : 0,
+          meanLum: arr.length ? arr.reduce((s, b) => s + b.mean, 0) / arr.length : 0
+        };
       });
 
-      const candidates = blocks.filter(b => b.score > 0.55).sort((a, b) => b.score - a.score);
-      const used = new Set();
-      const clusters = [];
-      for (const b of candidates) {
-        if (used.has(b)) continue;
-        const cluster = [b];
-        used.add(b);
-        for (let i = 0; i < cluster.length; i++) {
-          const cur = cluster[i];
-          for (const o of candidates) {
-            if (used.has(o)) continue;
-            const dx = o.bx - cur.bx, dy = o.by - cur.by;
-            if (dx * dx + dy * dy <= 4) { cluster.push(o); used.add(o); }
-          }
+      blocks.forEach(b => {
+        const st = zoneStats[b.zone];
+        // 邏輯導向：磨損 = 紋路比同象限平均更平坦 + 梯度低 + 偏淺反光
+        const flatness = st.edgeAvg > 0
+          ? Math.max(0, Math.min(1, (st.edgeAvg - b.edgeDensity) / st.edgeAvg))
+          : Math.max(0, 1 - b.avgGrad / 40);
+        const lowGrad = Math.max(0, Math.min(1, 1 - b.avgGrad / 45));
+        const brightWear = Math.max(0, Math.min(1, (b.mean - st.meanLum + 15) / 55)) * 0.7
+          + Math.min(1, b.lightRatio * 2) * 0.3;
+        const coverageFactor = Math.min(1, b.coverage / 0.7);
+        b.score = Math.min(1, flatness * 0.35 + lowGrad * 0.35 + brightWear * 0.2 + coverageFactor * 0.1);
+        // 中足蜂巢格：只作後備，不與前掌/後跟競爭
+        if (b.zone === 'mid') b.score *= 0.25;
+      });
+
+      // 分區分數取該象限前 30% 區塊平均，代表最平坦的實際磨損區
+      const zoneScores = {};
+      Object.keys(zoneBlocks).forEach(k => {
+        const arr = zoneBlocks[k].slice().sort((a, b) => b.score - a.score);
+        const top = arr.slice(0, Math.max(1, Math.ceil(arr.length * 0.3)));
+        zoneScores[k] = top.length ? top.reduce((s, b) => s + b.score, 0) / top.length : 0;
+      });
+      console.log('[FootHealth] 分區磨損分數', {
+        '前掌左': +zoneScores.foreLeft.toFixed(3),
+        '前掌右': +zoneScores.foreRight.toFixed(3),
+        '後跟左': +zoneScores.heelLeft.toFixed(3),
+        '後跟右': +zoneScores.heelRight.toFixed(3),
+        '中足(已排除)': +zoneScores.mid.toFixed(3),
+        '各區邊緣密度': {
+          '前掌左': +zoneStats.foreLeft.edgeAvg.toFixed(3),
+          '前掌右': +zoneStats.foreRight.edgeAvg.toFixed(3),
+          '後跟左': +zoneStats.heelLeft.edgeAvg.toFixed(3),
+          '後跟右': +zoneStats.heelRight.edgeAvg.toFixed(3),
+          '中足': +zoneStats.mid.edgeAvg.toFixed(3)
         }
-        if (cluster.length < 2) continue;
-        let sw = 0, sx = 0, sy = 0;
-        cluster.forEach(o => { sw += o.score; sx += o.cx * o.score; sy += o.cy * o.score; });
-        clusters.push({
-          x: sx / sw,
-          y: sy / sw,
-          score: sw / cluster.length,
-          size: 0.09 + Math.min(0.09, cluster.length * 0.006)
-        });
+      });
+
+      // ---- 6. 取 1~2 個最高分象限，在象限內找實際磨損中心 ----
+      const loadZones = ['foreLeft', 'foreRight', 'heelLeft', 'heelRight']
+        .filter(k => zoneBlocks[k].length)
+        .sort((a, b) => zoneScores[b] - zoneScores[a]);
+      if (!loadZones.length) {
+        autoPoints = [];
+        detectionStatus.textContent = '鞋底範圍內未找到可分析的分區，請確認照片為鞋底底面。';
+        return;
       }
-      clusters.sort((a, b) => b.score - a.score);
+      const chosen = [loadZones[0]];
+      if (loadZones[1] && zoneScores[loadZones[1]] >= zoneScores[loadZones[0]] * 0.75) {
+        chosen.push(loadZones[1]);
+      }
 
       const picked = [];
-      for (const c of clusters) {
-        if (picked.some(p => Math.hypot(p.x - c.x, p.y - c.y) < 0.18)) continue;
-        picked.push(c);
-        if (picked.length >= 3) break;
-      }
-
+      chosen.forEach(zone => {
+        const arr = zoneBlocks[zone].slice().sort((a, b) => b.score - a.score);
+        if (!arr.length) return;
+        const seed = arr.find(b => b.score >= arr[0].score * 0.8) || arr[0];
+        const cluster = arr.filter(b =>
+          b.score >= seed.score * 0.7 &&
+          (b.bx - seed.bx) ** 2 + (b.by - seed.by) ** 2 <= 9);
+        let sw = 0, sx = 0, sy = 0, slx = 0, sly = 0;
+        cluster.forEach(b => {
+          sw += b.score;
+          sx += b.cx * b.score; sy += b.cy * b.score;
+          slx += b.localX * b.score; sly += b.localY * b.score;
+        });
+        let spread = 0;
+        cluster.forEach(b => { spread = Math.max(spread, Math.hypot(b.cx - sx / sw, b.cy - sy / sw)); });
+        picked.push({
+          x: sx / sw, y: sy / sw,
+          localX: slx / sw, localY: sly / sw,
+          zone,
+          score: sw / cluster.length,
+          size: Math.min(0.18, Math.max(0.07, 0.065 + spread * 1.25))
+        });
+      });
       if (!picked.length) {
-        autoPoints = [];
-        detectionStatus.textContent = '未找到明顯的低紋理磨耗區，請確認照片是否為鞋底，或改用手動選擇。';
-        return;
+        const b = zoneBlocks[loadZones[0]][0];
+        picked.push({
+          x: b.cx, y: b.cy, localX: b.localX, localY: b.localY,
+          zone: b.zone, score: b.score, size: 0.08
+        });
       }
 
       autoPoints = picked;
       inferredType = inferGait(autoPoints);
-      if (!userChangedType) gaitSelect.value = inferredType;
-      detectionStatus.textContent = `自動偵測到 ${autoPoints.length} 個疑似磨損熱點，推估：${gaitLabels[inferredType]}` +
-        (userChangedType ? '（目前使用你自選的類型）' : '（可手動更改）');
+      console.log('[FootHealth] 最終熱點座標', autoPoints.map(p => ({
+        x: +p.x.toFixed(3), y: +p.y.toFixed(3),
+        localX: +p.localX.toFixed(3), localY: +p.localY.toFixed(3),
+        zone: p.zone, score: +p.score.toFixed(3), size: +p.size.toFixed(3)
+      })));
+
+      // ---- 7. 繪製：x/y 為整張照片比例，直接對應 canvas 像素 ----
       drawBaseImage();
-      computeMultiAngleAnalysis();
+      const canvas = document.getElementById('resultCanvas');
+      const ctx = canvas.getContext('2d');
+      const cw = canvas.width, ch = canvas.height;
+      console.log('[FootHealth] 繪製尺寸', { canvasW: cw, canvasH: ch });
+      autoPoints.forEach(p => {
+        drawHeatmapPoint(ctx, cw * p.x, ch * p.y, Math.min(cw, ch) * p.size,
+          'rgba(239,68,68,0.85)', 'rgba(245,158,11,0.3)');
+      });
+
+      detectionStatus.textContent =
+        '已依上傳鞋底照片分析 ' + autoPoints.length + ' 個磨損區（' + describePoints(autoPoints) +
+        '），推估：' + gaitLabels[inferredType] + '。僅供參考，非醫療診斷。';
+    }
+
+    // 將偵測到的熱點轉為可讀位置（以鞋底本體座標為準，與分區一致）
+    function describePoints(points) {
+      if (!points.length) return '未發現明確熱點';
+      return points.map(p => {
+        const x = (p.localX != null) ? p.localX : p.x;
+        const y = (p.localY != null) ? p.localY : p.y;
+        const side = x < 0.5 ? '左側' : '右側';
+        const band = y < 0.35 ? '前掌（上方）' : (y > 0.65 ? '後跟（下方）' : '中足（中段）');
+        return band + side;
+      }).join('、');
     }
 
     function inferGait(points) {
-      const xs = points.map(p => p.x), ys = points.map(p => p.y);
+      if (!points.length) return 'neutral';
+      const pos = points.map(p => ({
+        x: (p.localX != null) ? p.localX : p.x,
+        y: (p.localY != null) ? p.localY : p.y
+      }));
+      const xs = pos.map(p => p.x), ys = pos.map(p => p.y);
       const spreadX = Math.max(...xs) - Math.min(...xs);
       const avgX = xs.reduce((a, b) => a + b, 0) / xs.length;
       const avgY = ys.reduce((a, b) => a + b, 0) / ys.length;
-      if (points.length >= 2 && spreadX > 0.28) return 'asymmetric';
-      if (avgX > 0.56 && avgY < 0.62) return 'medial';
-      if (avgX < 0.44 && avgY < 0.62) return 'lateral';
+      const leftUpper = pos.some(p => p.x < 0.5 && p.y < 0.35);
+      const leftLower = pos.some(p => p.x < 0.5 && p.y > 0.65);
+      const rightUpper = pos.some(p => p.x >= 0.5 && p.y < 0.35);
+      const rightLower = pos.some(p => p.x >= 0.5 && p.y > 0.65);
+
+      if (spreadX > 0.25 && ((leftUpper && rightLower) || (rightUpper && leftLower))) return 'asymmetric';
+      // 同側前掌＋後跟外側（例如畫面左上＋左下）→ 外側磨損
+      if ((leftUpper && leftLower) || (rightUpper && rightLower)) return 'lateral';
+      if (points.length >= 2 && spreadX > 0.32) return 'asymmetric';
       if (avgY < 0.42) return 'forefoot';
+      if (avgX > 0.56 && avgY < 0.65) return 'medial';
+      if (avgX < 0.44 && avgY < 0.65) return 'lateral';
       return 'neutral';
     }
 
-    /* ---------- 正面／側面多角度分析 ---------- */
+    /* ---------- 實體足部正面／側面多角度分析（僅供參考） ---------- */
     function loadImage(src, cb) {
       const img = new Image();
       img.onload = () => cb(img);
@@ -648,7 +759,7 @@
       return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
     }
 
-    // 側面：由鞋子下緣輪廓估算中足離地高度，判斷足弓類型
+    // 足部側面（實體足部照片）：由足部下緣輪廓估算中足離地高度，輔助判斷足弓高低
     function analyzeSideImage(src, done) {
       loadImage(src, img => {
         if (!img) return done(null);
@@ -672,23 +783,25 @@
         const smooth = profile.map((v, i) =>
           (profile[Math.max(0, i - 1)] + v + profile[Math.min(bins - 1, i + 1)]) / 3
         );
-        const left = median(smooth.slice(7, 15));
-        const right = median(smooth.slice(33, 41));
-        const mid = median(smooth.slice(21, 27));
-        const lift = ((left + right) / 2 - mid) / h;
+        // 以足跟/前掌區接觸線為基準，估算中足拱起幅度（輪廓推估，非臨床測量）
+        const heel = median(smooth.slice(6, 14));
+        const fore = median(smooth.slice(34, 42));
+        const mid = median(smooth.slice(20, 28));
+        const supportLine = (heel + fore) / 2;
+        const lift = (supportLine - mid) / h; // 正值代表中足較高（拱起）
 
-        let key = 'normal', label = '足弓高度正常';
-        if (lift > 0.055) { key = 'high'; label = '疑似高足弓（中足明顯懸空）'; }
-        else if (lift < 0.018) { key = 'flat'; label = '疑似低足弓／扁平足'; }
+        let key = 'normal', label = '足弓高度外觀約正常';
+        if (lift > 0.055) { key = 'high'; label = '疑似高足弓（中足拱起較明顯）'; }
+        else if (lift < 0.018) { key = 'flat'; label = '疑似低足弓／扁平足（中足貼近地面）'; }
         done({
           key, label,
-          detail: `足弓抬起量約 ${(lift * 100).toFixed(1)}% 圖高`,
+          detail: `中足拱起估計約 ${(lift * 100).toFixed(1)}% 圖高（輪廓推估）`,
           confidence: Math.min(0.95, 0.55 + Math.abs(lift) * 4)
         });
       });
     }
 
-    // 正面：比較上半部（腳踝）與下半部（前掌）的中線與寬度
+    // 足部正面（實體足部照片）：比較腳踝上方與前掌的中線與寬度，輔助判斷對稱性／拇趾外偏傾向
     function analyzeFrontImage(src, done) {
       loadImage(src, img => {
         if (!img) return done(null);
@@ -706,34 +819,36 @@
           }
           return n > 20 ? { cx: sx / n / w, width: (maxX - minX) / w } : null;
         }
-        const upper = stats(0.25, 0.45);
-        const lower = stats(0.60, 0.85);
-        if (!upper || !lower) return done(null);
-        const deviation = Math.abs(lower.cx - upper.cx);
-        const widthRatio = lower.width / Math.max(0.01, upper.width);
-        let key = 'normal', label = '前掌輪廓大致對稱';
+        // 取腳踝附近與前掌區域做粗略比較（輪廓推估，非臨床測量）
+        const ankle = stats(0.20, 0.42);
+        const forefoot = stats(0.62, 0.88);
+        if (!ankle || !forefoot) return done(null);
+        const deviation = Math.abs(forefoot.cx - ankle.cx);
+        const widthRatio = forefoot.width / Math.max(0.01, ankle.width);
+        let key = 'normal', label = '足部正面輪廓大致對稱';
         if (deviation > 0.05 || widthRatio > 1.7) {
           key = 'hallux';
-          label = '疑似拇指外翻／前掌不對稱';
+          label = '疑似前掌外偏／拇趾外翻傾向（輪廓不對稱）';
         }
         done({
           key, label,
-          detail: `中線偏移 ${(deviation * 100).toFixed(1)}%，前掌/後足寬比 ${widthRatio.toFixed(2)}`
+          detail: `中線偏移 ${(deviation * 100).toFixed(1)}%，前掌/腳踝寬比 ${widthRatio.toFixed(2)}（輪廓推估）`
         });
       });
     }
 
-    function computeMultiAngleAnalysis() {
+    // visible=false：上傳多角度照片時先計算快取，但不顯示第三步結果
+    function computeMultiAngleAnalysis(visible = true) {
       const box = document.getElementById('angleBox');
+      angleFindings = { front: null, side: null };
       if (!photoData.front && !photoData.side) {
         box.classList.add('hidden');
-        angleFindings = { front: null, side: null };
         return;
       }
-      box.classList.remove('hidden');
-      angleFindings = { front: null, side: null };
       let pending = 0;
-      const finish = () => { if (--pending === 0) renderAngleFindings(); };
+      const finish = () => {
+        if (--pending === 0 && visible && analysisDone) renderAngleFindings();
+      };
       if (photoData.front) {
         pending++;
         analyzeFrontImage(photoData.front, r => { angleFindings.front = r; finish(); });
@@ -746,7 +861,7 @@
 
     function fuseFindings() {
       const scores = { neutral: 0, medial: 0, lateral: 0, forefoot: 0, asymmetric: 0 };
-      if (autoDetect.checked && autoPoints.length && inferredType) scores[inferredType] += 2;
+      if (autoPoints.length && inferredType) scores[inferredType] += 2;
       if (angleFindings.side) {
         if (angleFindings.side.key === 'flat') scores.medial += 2;
         if (angleFindings.side.key === 'high') scores.lateral += 2;
@@ -764,93 +879,92 @@
 
     function renderAngleFindings() {
       document.getElementById('angleFront').textContent = angleFindings.front
-        ? `正面：${angleFindings.front.label}（${angleFindings.front.detail}）`
-        : (photoData.front ? '正面：無法辨識輪廓，請換張照片' : '正面：尚未上傳');
+        ? `足部正面：${angleFindings.front.label}（${angleFindings.front.detail}）`
+        : (photoData.front ? '足部正面：無法辨識輪廓，請換張更清楚、背景單純的實體足部正面照' : '足部正面：尚未上傳（建議拍攝實體足部正面）');
       document.getElementById('angleSide').textContent = angleFindings.side
-        ? `側面：${angleFindings.side.label}（${angleFindings.side.detail}）`
-        : (photoData.side ? '側面：無法辨識輪廓，請換張照片' : '側面：尚未上傳');
+        ? `足部側面：${angleFindings.side.label}（${angleFindings.side.detail}）`
+        : (photoData.side ? '足部側面：無法辨識輪廓，請換張能看清足弓的實體足部側面照' : '足部側面：尚未上傳（建議拍攝實體足部側面）');
 
       const fused = fuseFindings();
-      const summary = `綜合推估：${gaitLabels[fused.type]}`;
+      const summary = `綜合推估：${gaitLabels[fused.type]}（僅供參考）`;
       document.getElementById('angleConclusion').textContent = summary;
-      if (!userChangedType && fused.score > 0) {
-        gaitSelect.value = fused.type;
-        detectionStatus.textContent = `${summary}（已合併底面熱點與多角度特徵，可手動更改）`;
-      }
+      document.getElementById('angleBox').classList.remove('hidden');
+      detectionStatus.textContent = `${summary}（已合併鞋底熱點與實體足部多角度特徵）`;
     }
 
     /* ---------- 分析與報告 ---------- */
     function analyzeWear() {
       if (!uploadedImg) {
-        alert('請先上傳「底面」照片，熱點分析需要鞋底影像！');
+        alert('請先上傳「鞋底底面（主圖）」照片，熱點分析需要鞋底影像！');
         return;
       }
       flashAnalyzeButton();
-      drawBaseImage();
-      const canvas = document.getElementById('resultCanvas');
-      const ctx = canvas.getContext('2d');
-      const w = canvas.width, h = canvas.height;
-      const r = Math.min(w, h) * 0.16;
-      const type = gaitSelect.value;
+      updatePhotoGallery();
+      drawBaseImage(); // 先顯示底圖，熱點分析完成後再叠加
+
+      // 分析完成後才顯示第三步結果卡片（含多角度、熱點、報告）
+      analysisDone = true;
+      resultPanel.classList.remove('hidden');
+      document.getElementById('placeholderText').classList.add('hidden');
+
+      // 依上傳的鞋底照片實際分析磨損區域（不再依賴已移除的勾選/下拉）
+      console.log('[FootHealth] 點擊開始分析，來源影像',
+        uploadedImg ? uploadedImg.width + 'x' + uploadedImg.height : '無');
+      detectionStatus.textContent = '正在分析照片紋理…';
+      computeHotspots(); // 同步完成，並依結果更新 inferredType／繪製熱點
+      computeMultiAngleAnalysis(true);
+
+      const type = inferredType;
 
       const data = {
         neutral: {
           title: '檢測結果：正常 / 中性步態 (Neutral)',
-          desc: '磨損集中於「後跟外側」至「前掌大拇趾方向」，代表足底滾動順暢、壓力分佈均勻，下肢關節處於理想受力狀態。',
-          tips: ['適合大多數「一般中性款（Neutral）」運動鞋。', '維持現有走路姿勢，鞋底紋路磨平時定期更換即可。'],
-          points: [[0.3, 0.8, 'rgba(16,185,129,0.8)', 'rgba(16,185,129,0.2)'], [0.6, 0.25, 'rgba(16,185,129,0.7)', 'rgba(16,185,129,0.2)']]
+          desc: '磨損集中於「後跟外側」至「前掌大拇趾方向」，代表足底滾動順暢、壓力分佈均勻，下肢關節處於理想受力狀態。'
         },
         medial: {
           title: '檢測結果：內側磨損（疑似扁平足 / 內八步態）',
-          desc: '足底內側承受過多重心壓力，常見於足弓塌陷或內八習慣。長期容易引起小腿內側疲勞、膝關節內側壓力過大或拇指外翻。',
-          tips: ['建議挑選具足弓支撐的「穩定型（Stability）」鞋款，避免鞋底過軟。', '可搭配內側足弓支撐鞋墊，日常多練習「腳趾抓毛巾」訓練足底肌群。'],
-          points: [[0.65, 0.3, 'rgba(239,68,68,0.85)', 'rgba(245,158,11,0.3)'], [0.6, 0.55, 'rgba(239,68,68,0.8)', 'rgba(245,158,11,0.3)']]
+          desc: '足底內側承受過多重心壓力，常見於足弓塌陷或內八習慣。長期容易引起小腿內側疲勞、膝關節內側壓力過大或拇指外翻。'
         },
         lateral: {
           title: '檢測結果：外側磨損（疑似高足弓 / 外八步態）',
-          desc: '壓力集中於足底外側，吸震緩衝能力較弱，震動易傳導至膝蓋與髖關節，並可能造成小腿外側緊繃或踝關節慣性扭傷。',
-          tips: ['選擇「高緩震型（Cushioned）」鞋款，加強落地時的衝擊吸收。', '日常多伸展小腿與大腿外側（髂脛束），減少外側張力。'],
-          points: [[0.3, 0.78, 'rgba(239,68,68,0.85)', 'rgba(245,158,11,0.3)'], [0.35, 0.3, 'rgba(239,68,68,0.8)', 'rgba(245,158,11,0.3)']]
+          desc: '壓力集中於足底外側，常見於前掌外側（影像左上方）與後跟外側（影像左下方）；吸震緩衝能力較弱，震動易傳導至膝蓋與髖關節，並可能造成小腿外側緊繃或踝關節慣性扭傷。'
         },
         forefoot: {
           title: '檢測結果：前掌過度磨損（頻繁跑跳 / 阿基里斯腱緊繃）',
-          desc: '前腳掌蹠骨區域過早或過度推蹬，常見於運動族群或小腿後側肌群緊繃者，容易引發前掌疼痛或足底筋膜炎。',
-          tips: ['選用前掌緩震厚度充足、鞋頭寬鬆不壓迫腳趾的鞋款。', '多做推牆小腿伸展與足底筋膜放鬆運動。'],
-          points: [[0.5, 0.25, 'rgba(239,68,68,0.9)', 'rgba(245,158,11,0.35)']]
+          desc: '前腳掌蹠骨區域過早或過度推蹬，常見於運動族群或小腿後側肌群緊繃者，容易引發前掌疼痛或足底筋膜炎。'
         },
         asymmetric: {
           title: '檢測結果：左右不對稱磨損（重心傾斜 / 骨盆歪斜）',
-          desc: '雙腳磨損程度或位置明顯不同，顯示身體重心左右失衡，可能與站姿三七步、骨盆歪斜、長短腳或舊傷代償有關。',
-          tips: ['建議諮詢物理治療師或復健科進行完整足壓與體態評估。', '留意日常站姿與坐姿對稱性，加強核心肌群穩定度。'],
-          points: [[0.28, 0.75, 'rgba(239,68,68,0.9)', 'rgba(245,158,11,0.35)']]
+          desc: '雙腳磨損程度或位置明顯不同，顯示身體重心左右失衡，可能與站姿三七步、骨盆歪斜、長短腳或舊傷代償有關。'
         }
+      };
+      const tipsByType = {
+        neutral: ['適合大多數「一般中性款（Neutral）」運動鞋。', '維持現有走路姿勢，鞋底紋路磨平時定期更換即可。'],
+        medial: ['建議挑選具足弓支撐的「穩定型（Stability）」鞋款，避免鞋底過軟。', '可搭配內側足弓支撐鞋墊，日常多練習「腳趾抓毛巾」訓練足底肌群。'],
+        lateral: ['選擇「高緩震型（Cushioned）」鞋款，加強落地時的衝擊吸收。', '日常多伸展小腿與大腿外側（髂脛束），減少外側張力。'],
+        forefoot: ['選用前掌緩震厚度充足、鞋頭寬鬆不壓迫腳趾的鞋款。', '多做推牆小腿伸展與足底筋膜放鬆運動。'],
+        asymmetric: ['建議諮詢物理治療師或復健科進行完整足壓與體態評估。', '留意日常站姿與坐姿對稱性，加強核心肌群穩定度。']
       };
 
       const selected = data[type];
-      if (autoDetect.checked && autoPoints.length) {
-        const inner = type === 'neutral' ? 'rgba(16,185,129,0.85)' : 'rgba(239,68,68,0.85)';
-        const outer = type === 'neutral' ? 'rgba(16,185,129,0.25)' : 'rgba(245,158,11,0.3)';
-        autoPoints.forEach(p => drawHeatmapPoint(ctx, w * p.x, h * p.y, Math.min(w, h) * p.size, inner, outer));
-      } else {
-        selected.points.forEach(p => drawHeatmapPoint(ctx, w * p[0], h * p[1], r, p[2], p[3]));
-      }
-
       document.getElementById('reportBox').classList.remove('hidden');
       document.getElementById('reportTitle').textContent = selected.title;
-      document.getElementById('reportDesc').textContent = selected.desc;
+      const locationText = autoPoints.length ? describePoints(autoPoints) : '未發現明確熱點';
+      document.getElementById('reportDesc').textContent =
+        `${selected.desc} 本次熱點分布：${locationText}（影像座標推估，僅供參考）。`;
       const tipsList = document.getElementById('reportTips');
       tipsList.innerHTML = '';
-      selected.tips.forEach(tip => {
+      tipsByType[type].forEach(tip => {
         const li = document.createElement('li');
         li.textContent = tip;
         tipsList.appendChild(li);
       });
 
       const evidence = [];
-      if (angleFindings.side) evidence.push('側面：' + angleFindings.side.label);
-      if (angleFindings.front) evidence.push('正面：' + angleFindings.front.label);
+      if (angleFindings.side) evidence.push('足部側面：' + angleFindings.side.label);
+      if (angleFindings.front) evidence.push('足部正面：' + angleFindings.front.label);
       const angleEvidence = document.getElementById('angleEvidence');
-      angleEvidence.textContent = evidence.length ? '多角度佐證：' + evidence.join('；') : '';
+      angleEvidence.textContent = evidence.length ? '實體足部多角度佐證（僅供參考）：' + evidence.join('；') : '';
       angleEvidence.classList.toggle('hidden', !evidence.length);
 
       // Smooth scroll result into view on smaller screens
@@ -944,9 +1058,8 @@
       ];
       for (const rule of rules) {
         if (rule.re.test(t)) {
-          gaitSelect.value = rule.val;
-          userChangedType = true;
-          voiceStatus.textContent = '已切換為「' + gaitLabels[rule.val] + '」，可接著說「開始分析」。';
+          // 已移除手動下拉：語音偏好僅作為提示，實際類型由鞋底影像分析決定
+          voiceStatus.textContent = '已記錄「' + gaitLabels[rule.val] + '」偏好，可接著說「開始分析」，將依照片實際磨損區推估。';
           matched = true;
           break;
         }
