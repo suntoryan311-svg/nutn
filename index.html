@@ -395,9 +395,10 @@
     }
 
     /* ---------- 自動熱點偵測（鞋底多數紋路基準 / 四分區評估） ----------
-       不再假設磨損偏深或偏淺。先取鞋底本體最大連通區，統計大多數區塊的
-       邊緣密度/梯度/結構變異中位數作為「原始未磨損鞋底」基準；
-       偏離基準、紋理被磨平的區域才列為磨損候選。
+       不再假設磨損偏深或偏淺（磨平後可能是淺色反光，也可能是平滑黑色區）。
+       先取鞋底本體最大連通區，統計「大多數」鞋底區塊的紋路/邊緣密度、梯度與
+       結構變異中位數，作為「原始未磨損鞋底」基準；
+       再找出紋路被磨平、局部紋理/邊緣密度顯著低於此基準的區域作為磨損候選。
        以鞋底本體座標分前掌左/右、後跟左/右四象限，中足 35%~65% 不參與競爭。 */
     function computeHotspots() {
       if (!uploadedImg) return;
@@ -491,7 +492,7 @@
         soleSize: soleW + 'x' + soleH
       });
 
-      // ---- 4. 區塊特徵：只記錄紋路/結構，不使用深淺色判斷 ----
+      // ---- 4. 區塊特徵：只記錄紋路/結構，不預設磨損是深色或淺色 ----
       const bs = Math.max(6, Math.round(Math.min(w, h) / 20));
       const cols = Math.ceil(w / bs), rows = Math.ceil(h / bs);
       const blocks = [];
@@ -499,7 +500,7 @@
         for (let bx = 0; bx < cols; bx++) {
           const x0 = bx * bs, y0 = by * bs;
           const x1 = Math.min(w, x0 + bs), y1 = Math.min(h, y0 + bs);
-          let sum = 0, sum2 = 0, n = 0, gradSum = 0, strongEdge = 0, lightCount = 0;
+          let sum = 0, sum2 = 0, n = 0, gradSum = 0, strongEdge = 0;
           for (let y = y0; y < y1; y++) {
             for (let x = x0; x < x1; x++) {
               const p = y * w + x;
@@ -511,7 +512,6 @@
               const g = Math.abs(gx) + Math.abs(gy);
               gradSum += g;
               if (g > 45) strongEdge++;
-              if (v > 205) lightCount++;
             }
           }
           if (n < bs * bs * 0.35) continue;
@@ -527,7 +527,6 @@
             localX, localY,
             mean, std, avgGrad,
             edgeDensity: strongEdge / n,
-            lightRatio: lightCount / n,
             coverage: n / (bs * bs)
           });
         }
@@ -538,7 +537,7 @@
         return;
       }
 
-      // ---- 5. 四分區（以鞋底本體座標，而非整張照片座標） ----
+      // ---- 5. 多數鞋底紋路基準（中位數） + 四分區 ----
       // 前掌：localY < 0.35；後跟：localY > 0.65；中足 0.35~0.65 不參與主要競爭
       const zoneOf = b => {
         if (b.localY < 0.35) return b.localX < 0.5 ? 'foreLeft' : 'foreRight';
@@ -547,50 +546,88 @@
       };
       const zoneBlocks = { foreLeft: [], foreRight: [], heelLeft: [], heelRight: [], mid: [] };
       blocks.forEach(b => { b.zone = zoneOf(b); zoneBlocks[b.zone].push(b); });
+
+      const medianOf = (arr, key) => {
+        if (!arr.length) return 0;
+        const a = arr.map(b => b[key]).sort((x, y) => x - y);
+        const m = Math.floor(a.length / 2);
+        return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+      };
+
+      // 以「大多數鞋底區塊」建立原始未磨損紋路基準（中位數，較不受少數磨損區影響）
+      const baseline = {
+        edgeDensity: medianOf(blocks, 'edgeDensity'),
+        avgGrad: medianOf(blocks, 'avgGrad'),
+        std: medianOf(blocks, 'std')
+      };
+      console.log('[FootHealth] 多數鞋底紋路基準(中位數)', {
+        blocks: blocks.length,
+        edgeDensity: +baseline.edgeDensity.toFixed(4),
+        avgGrad: +baseline.avgGrad.toFixed(3),
+        std: +baseline.std.toFixed(3)
+      });
+
       const zoneStats = {};
       Object.keys(zoneBlocks).forEach(k => {
         const arr = zoneBlocks[k];
         zoneStats[k] = {
           count: arr.length,
           edgeAvg: arr.length ? arr.reduce((s, b) => s + b.edgeDensity, 0) / arr.length : 0,
+          edgeMed: medianOf(arr, 'edgeDensity'),
+          gradMed: medianOf(arr, 'avgGrad'),
+          stdMed: medianOf(arr, 'std'),
           meanLum: arr.length ? arr.reduce((s, b) => s + b.mean, 0) / arr.length : 0
         };
       });
 
       blocks.forEach(b => {
         const st = zoneStats[b.zone];
-        // 邏輯導向：磨損 = 紋路比同象限平均更平坦 + 梯度低 + 偏淺反光
-        const flatness = st.edgeAvg > 0
-          ? Math.max(0, Math.min(1, (st.edgeAvg - b.edgeDensity) / st.edgeAvg))
-          : Math.max(0, 1 - b.avgGrad / 40);
-        const lowGrad = Math.max(0, Math.min(1, 1 - b.avgGrad / 45));
-        const brightWear = Math.max(0, Math.min(1, (b.mean - st.meanLum + 15) / 55)) * 0.7
-          + Math.min(1, b.lightRatio * 2) * 0.3;
+        // 使用「區內中位數 + 全域多數基準」混合：避免單一區全被磨平時失準，也避免跨區紋理差異誤判
+        const refEdge = Math.max(st.edgeMed || 0, baseline.edgeDensity * 0.6);
+        const refGrad = Math.max(st.gradMed || 0, baseline.avgGrad * 0.6);
+        const refStd = Math.max(st.stdMed || 0, baseline.std * 0.6);
+
+        // 磨損判準：紋路/邊緣密度顯著低於基準、梯度變化低、局部亮度變異低（磨平變平滑）
+        // 不使用亮/暗方向：無論磨平後是黑色平滑或淺色反光，都會表現為紋理結構下降
+        const edgeDrop = refEdge > 0 ? Math.max(0, Math.min(1, (refEdge - b.edgeDensity) / (refEdge + 1e-6))) : 0;
+        const gradDrop = refGrad > 0 ? Math.max(0, Math.min(1, (refGrad - b.avgGrad) / (refGrad + 1e-6))) : 0;
+        const stdDrop = refStd > 0 ? Math.max(0, Math.min(1, (refStd - b.std) / (refStd + 1e-6))) : 0;
+        const smoothness = Math.max(0, Math.min(1, 1 - b.avgGrad / Math.max(18, baseline.avgGrad * 1.2)));
         const coverageFactor = Math.min(1, b.coverage / 0.7);
-        b.score = Math.min(1, flatness * 0.35 + lowGrad * 0.35 + brightWear * 0.2 + coverageFactor * 0.1);
+
+        b.score = Math.min(1, edgeDrop * 0.45 + gradDrop * 0.25 + stdDrop * 0.2 + smoothness * 0.1) * (0.75 + coverageFactor * 0.25);
+        b.debug = { edgeDrop, gradDrop, stdDrop, smoothness, refEdge, refGrad, refStd };
+
         // 中足蜂巢格：只作後備，不與前掌/後跟競爭
         if (b.zone === 'mid') b.score *= 0.25;
       });
 
-      // 分區分數取該象限前 30% 區塊平均，代表最平坦的實際磨損區
+      // 分區分數取該象限前 30% 區塊平均，代表最平坦/最偏離基準的實際磨損區
       const zoneScores = {};
       Object.keys(zoneBlocks).forEach(k => {
         const arr = zoneBlocks[k].slice().sort((a, b) => b.score - a.score);
         const top = arr.slice(0, Math.max(1, Math.ceil(arr.length * 0.3)));
         zoneScores[k] = top.length ? top.reduce((s, b) => s + b.score, 0) / top.length : 0;
       });
-      console.log('[FootHealth] 分區磨損分數', {
+      console.log('[FootHealth] 分區磨損分數(偏離多數紋路基準)', {
         '前掌左': +zoneScores.foreLeft.toFixed(3),
         '前掌右': +zoneScores.foreRight.toFixed(3),
         '後跟左': +zoneScores.heelLeft.toFixed(3),
         '後跟右': +zoneScores.heelRight.toFixed(3),
         '中足(已排除)': +zoneScores.mid.toFixed(3),
-        '各區邊緣密度': {
+        '各區平均邊緣密度': {
           '前掌左': +zoneStats.foreLeft.edgeAvg.toFixed(3),
           '前掌右': +zoneStats.foreRight.edgeAvg.toFixed(3),
           '後跟左': +zoneStats.heelLeft.edgeAvg.toFixed(3),
           '後跟右': +zoneStats.heelRight.edgeAvg.toFixed(3),
           '中足': +zoneStats.mid.edgeAvg.toFixed(3)
+        },
+        '各區中位數紋路特徵': {
+          '前掌左': { edge: +zoneStats.foreLeft.edgeMed.toFixed(3), grad: +zoneStats.foreLeft.gradMed.toFixed(2), std: +zoneStats.foreLeft.stdMed.toFixed(2) },
+          '前掌右': { edge: +zoneStats.foreRight.edgeMed.toFixed(3), grad: +zoneStats.foreRight.gradMed.toFixed(2), std: +zoneStats.foreRight.stdMed.toFixed(2) },
+          '後跟左': { edge: +zoneStats.heelLeft.edgeMed.toFixed(3), grad: +zoneStats.heelLeft.gradMed.toFixed(2), std: +zoneStats.heelLeft.stdMed.toFixed(2) },
+          '後跟右': { edge: +zoneStats.heelRight.edgeMed.toFixed(3), grad: +zoneStats.heelRight.gradMed.toFixed(2), std: +zoneStats.heelRight.stdMed.toFixed(2) },
+          '中足': { edge: +zoneStats.mid.edgeMed.toFixed(3), grad: +zoneStats.mid.gradMed.toFixed(2), std: +zoneStats.mid.stdMed.toFixed(2) }
         }
       });
 
@@ -647,6 +684,24 @@
         localX: +p.localX.toFixed(3), localY: +p.localY.toFixed(3),
         zone: p.zone, score: +p.score.toFixed(3), size: +p.size.toFixed(3)
       })));
+      console.log('[FootHealth] 選取磨損區細節(相對多數紋路基準)', autoPoints.map(p => {
+        const arr = (zoneBlocks[p.zone] || []).slice().sort((a, b) => b.score - a.score);
+        const top = arr[0];
+        return {
+          zone: p.zone,
+          zoneScore: + (zoneScores[p.zone] || 0).toFixed(3),
+          edgeAvg: +((zoneStats[p.zone] && zoneStats[p.zone].edgeAvg) || 0).toFixed(3),
+          edgeMed: +((zoneStats[p.zone] && zoneStats[p.zone].edgeMed) || 0).toFixed(3),
+          topBlock: top ? {
+            edgeDensity: +top.edgeDensity.toFixed(3),
+            avgGrad: +top.avgGrad.toFixed(2),
+            std: +top.std.toFixed(2),
+            edgeDrop: +((top.debug && top.debug.edgeDrop) || 0).toFixed(3),
+            gradDrop: +((top.debug && top.debug.gradDrop) || 0).toFixed(3),
+            stdDrop: +((top.debug && top.debug.stdDrop) || 0).toFixed(3)
+          } : null
+        };
+      }));
 
       // ---- 7. 繪製：x/y 為整張照片比例，直接對應 canvas 像素 ----
       drawBaseImage();
